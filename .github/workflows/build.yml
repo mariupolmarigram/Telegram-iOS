@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: xcode-27
+    runs-on: macos-26
 
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +16,10 @@ jobs:
       - name: Set active Xcode path
         run: |
           XCODE_VERSION=$(cat versions.json | python3 -c 'import json,sys;obj=json.load(sys.stdin);print(obj["xcode"]);')
+          if [ ! -d "/Applications/Xcode_$XCODE_VERSION.app" ]; then
+            XCODE_VERSION=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1 | sed 's#/Applications/Xcode_##; s#.app##')
+          fi
+          echo "using Xcode $XCODE_VERSION"
           sudo xcode-select -s /Applications/Xcode_$XCODE_VERSION.app/Contents/Developer
           xcodebuild -version
 
@@ -48,6 +52,7 @@ jobs:
           python3 -u build-system/Make/Make.py \
             --bazelUserRoot="$BAZEL_USER_ROOT" \
             build \
+            --overrideXcodeVersion="$XCODE_VERSION" \
             --configurationPath="build-system/appstore-configuration.json" \
             --codesigningInformationPath=build-system/fake-codesigning \
             --configuration=release_arm64 \
