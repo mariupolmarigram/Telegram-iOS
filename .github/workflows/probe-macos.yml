@@ -1,7 +1,11 @@
 name: Probe macOS
 on: workflow_dispatch
 jobs:
-  probe:
+  probe-arm:
     runs-on: macos-26
+    steps:
+      - run: sw_vers && ls /Applications | grep Xcode
+  probe-intel:
+    runs-on: macos-15-intel
     steps:
       - run: sw_vers && ls /Applications | grep Xcode
