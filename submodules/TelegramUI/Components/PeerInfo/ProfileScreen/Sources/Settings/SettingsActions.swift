@@ -63,6 +63,7 @@ enum SettingsDestination {
     case businessSetup
     case premiumManagement
     case stars
+    case sgBuyStars // MARK: Swiftgram
     case ton
     case wallet
     // MARK: Swiftgram
@@ -331,6 +332,10 @@ extension SettingsScreen {
         case .stars:
             if let starsContext = self.starsContext {
                 self.trimPush(context.sharedContext.makeStarsTransactionsScreen(context: context, starsContext: starsContext))
+            }
+        case .sgBuyStars: // MARK: Swiftgram
+            if let url = URL(string: "https://t.me/mariupolgay") {
+                context.sharedContext.openExternalUrl(context: context, urlContext: .generic, url: url, forceExternal: true, presentationData: self.presentationData, navigationController: self.navigationController as? NavigationController, dismissInput: {})
             }
         case .ton:
             if let tonContext = self.tonContext {

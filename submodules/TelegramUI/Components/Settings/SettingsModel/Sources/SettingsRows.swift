@@ -130,6 +130,7 @@ public enum SettingsRow: Equatable {
     case language
     case premium
     case stars(showsBalance: Bool)
+    case sgBuyStars // MARK: Swiftgram
     case ton
     case business
     case sendGift
@@ -237,6 +238,7 @@ public func settingsSections(_ f: SettingsFacts) -> [(section: SettingsSection, 
     if let starsValue = f.starsValue, !f.premiumDisabled || starsValue != 0 {
         payment.append(.stars(showsBalance: starsValue != 0))
     }
+    payment.append(.sgBuyStars) // MARK: Swiftgram
     if let tonValue = f.tonValue, tonValue != 0 {
         payment.append(.ton)
     }

@@ -240,6 +240,8 @@ enum SettingsRowBuilder {
                         value = .attributed(balanceText(formatStarsAmountText(starsState.balance, dateTimeFormat: dateTimeFormat), fontSize: c.fontSize, color: c.colors.label, dateTimeFormat: dateTimeFormat))
                     }
                     cardRows.append(disclosure("stars", icon: PresentationResourcesSettings.stars, title: strings.Settings_Stars, value: value, destination: .stars))
+                case .sgBuyStars: // MARK: Swiftgram
+                    cardRows.append(disclosure("sgBuyStars", icon: PresentationResourcesSettings.stars, title: "\u{2B50} Купить звёзды", value: .none, destination: .sgBuyStars))
                 case .ton:
                     var value: ProfileDisclosureRowContent.Value = .none
                     if let tonState = data.tonState {
